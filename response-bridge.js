@@ -33,6 +33,8 @@
     if (capture) promise.then(r=>r.clone().text().then(body=>emit({source:"fetch POST",status:r.status,url:r.url||url,body})).catch(()=>{})).catch(()=>{});
     return promise;
   };
+  const originalConfirm=window.confirm;
+  window.confirm=function(message){if(Date.now()<until)emit({source:"Browser confirmation prompt",status:null,url:location.href,body:String(message)});return originalConfirm.call(this,message);};
   const originalAlert=window.alert;
   window.alert=function(message){if(Date.now()<until)emit({source:"Browser alert",status:null,url:location.href,body:String(message)});return originalAlert.call(this,message);};
 })();

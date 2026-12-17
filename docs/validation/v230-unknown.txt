@@ -1,0 +1,5 @@
+PASS unknown Create attempts: 1 forms: 1
+[2026-12-10 11:16:45.835 HKT] Attempt 1: fresh typing completed at 2026-12-10 11:16:45.835 HKT (2.64s after typing started). Fields and agreement verified; keyboard detached.
+[2026-12-10 11:16:45.836 HKT] Typing waits: planned 2038ms; observed 2066ms; longest wake-up overshoot 6ms.
+[2026-12-10 11:16:45.869 HKT] Attempt 1: Create clicked at 2026-12-10 11:16:45.854 HKT. Local firing error 18.00ms (NOT server receipt).
+PASS: fixture only; no live HKU network.

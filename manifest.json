@@ -1,13 +1,15 @@
 {
   "manifest_version": 3,
   "name": "HKU Piano Companion",
-  "version": "1.0.0",
-  "description": "Local HKUFBS login, booking preparation, timed submission, and manual CAPTCHA reminders. Unofficial; no challenge solving.",
+  "version": "2.3.1",
+  "description": "Unofficial HKU music-room companion: precise local timing, protected typing, response capture, and one conditional retry.",
   "permissions": [
     "storage",
     "tabs",
     "scripting",
-    "notifications"
+    "notifications",
+    "debugger",
+    "alarms"
   ],
   "host_permissions": [
     "https://hkufbs.hku.hk/*",
@@ -37,6 +39,7 @@
       ],
       "js": [
         "shared.js",
+        "precision.js",
         "content.js"
       ],
       "run_at": "document_idle"

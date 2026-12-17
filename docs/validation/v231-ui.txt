@@ -1,0 +1,18 @@
+PASS: saved weekly schedule initially OFF
+PASS: click only requests confirmation; not authorization
+PASS: cancel leaves auto mode OFF
+PASS: background refresh does not dismiss authorization dialog
+PASS: saved details enable automatic mode with real storage events
+PASS: automatic mode turns OFF without a second confirmation
+PASS: blocked notifications explain failure inline and stay OFF
+PASS: missing keyboard permission explained inline
+PASS: missing personal details explained inline
+PASS: failed background sync does not misreport saved authorization
+PASS: Refresh timetable recovers scheduler confirmation
+PASS: armed slot cannot be reviewed a second time
+PASS: no Reset on active armed slot
+PASS: orphaned armed slot exposes deliberate Reset, not automatic resubmission
+PASS: confirmed Reset restores weekly Review
+PASS: manual confirm failure remains visible in review dialog
+PASS: no unhandled page errors
+PASS: no booking submission requests were sent in UI test

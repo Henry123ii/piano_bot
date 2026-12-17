@@ -32,7 +32,7 @@ Create an **empty** repository on GitHub first. Then open a terminal in the extr
 ```bash
 git init
 git branch -M main
-git add README.md .gitignore SECURITY.md PUBLISH_TO_GITHUB.md INSTALL.txt START_HERE.html TEST_REPORT.md manifest.json app.html app.css app.js shared.js background.js content.js captcha-frame.js response-bridge.js icons docs tests
+git add README.md .gitignore SECURITY.md PUBLISH_TO_GITHUB.md INSTALL.txt START_HERE.html TEST_REPORT.md TIMING_UPDATE.md CHANGELOG.md manifest.json app.html app.css app.js shared.js typing.js schedule.js planner.js background.js content.js captcha-frame.js response-bridge.js icons docs tests
 git diff --cached --stat
 git diff --cached --check
 git commit -m "Initial release of HKU Piano Companion"
@@ -46,7 +46,7 @@ Before committing, also review any staged files with `git diff --cached`. Avoid 
 
 ## Optional: make a versioned download
 
-Once the repository is online, go to **Releases > Draft a new release**. Create a tag such as `v1.0.0`, write short release notes, and publish. GitHub automatically makes a source ZIP available for each release. This is **not** an Edge Store listing; users still need to extract the source and load it as an unpacked extension.
+Once the repository is online, go to **Releases > Draft a new release**. Create a tag such as `v2.3.1`, write short release notes, and publish. GitHub automatically makes a source ZIP available for each release. This is **not** an Edge Store listing; users still need to extract the source and load it as an unpacked extension.
 
 If you later test the extension on real HKU pages, update `TEST_REPORT.md` with the actual date and scope rather than describing simulated tests as live success.
 

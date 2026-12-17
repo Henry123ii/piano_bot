@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: HKT conversion is independent of system timezone
+ok 1 - HKT conversion is independent of system timezone
+  ---
+  duration_ms: 5.683887
+  type: 'test'
+  ...
+# Subtest: HK date rolls over correctly
+ok 2 - HK date rolls over correctly
+  ---
+  duration_ms: 1.825625
+  type: 'test'
+  ...
+# Subtest: invalid dates are rejected
+ok 3 - invalid dates are rejected
+  ---
+  duration_ms: 0.575503
+  type: 'test'
+  ...
+# Subtest: invalid times are rejected
+ok 4 - invalid times are rejected
+  ---
+  duration_ms: 0.270619
+  type: 'test'
+  ...
+# Subtest: reservation URL retains original rid sid sd ed
+ok 5 - reservation URL retains original rid sid sd ed
+  ---
+  duration_ms: 0.978529
+  type: 'test'
+  ...
+# Subtest: reservation URL roundtrip
+ok 6 - reservation URL roundtrip
+  ---
+  duration_ms: 1.545454
+  type: 'test'
+  ...
+# Subtest: external reservation links are rejected
+ok 7 - external reservation links are rejected
+  ---
+  duration_ms: 0.722104
+  type: 'test'
+  ...
+# Subtest: unknown rooms cannot be imported
+ok 8 - unknown rooms cannot be imported
+  ---
+  duration_ms: 0.631559
+  type: 'test'
+  ...
+# Subtest: normal settings validate
+ok 9 - normal settings validate
+  ---
+  duration_ms: 1.347533
+  type: 'test'
+  ...
+# Subtest: past release remains reviewable without rolling its date
+ok 10 - past release remains reviewable without rolling its date
+  ---
+  duration_ms: 0.852141
+  type: 'test'
+  ...
+# Subtest: an overnight end belongs to the next date
+ok 11 - an overnight end belongs to the next date
+  ---
+  duration_ms: 0.335509
+  type: 'test'
+  ...
+# Subtest: missing UID is rejected
+ok 12 - missing UID is rejected
+  ---
+  duration_ms: 0.188574
+  type: 'test'
+  ...
+# Subtest: negative offset is rejected
+ok 13 - negative offset is rejected
+  ---
+  duration_ms: 0.199059
+  type: 'test'
+  ...
+# Subtest: preparation and click use the same release timestamp
+ok 14 - preparation and click use the same release timestamp
+  ---
+  duration_ms: 0.209827
+  type: 'test'
+  ...
+# Subtest: HTTP status/created word alone cannot confirm success
+ok 15 - HTTP status/created word alone cannot confirm success
+  ---
+  duration_ms: 2.054254
+  type: 'test'
+  ...
+# Subtest: failure takes precedence
+ok 16 - failure takes precedence
+  ---
+  duration_ms: 0.144961
+  type: 'test'
+  ...
+# Subtest: approval is not final confirmation
+ok 17 - approval is not final confirmation
+  ---
+  duration_ms: 0.103706
+  type: 'test'
+  ...
+# Subtest: explicit success is recognized
+ok 18 - explicit success is recognized
+  ---
+  duration_ms: 0.094312
+  type: 'test'
+  ...
+# Subtest: calibration recovers local wall-to-monotonic offset
+ok 19 - calibration recovers local wall-to-monotonic offset
+  ---
+  duration_ms: 1.222053
+  type: 'test'
+  ...
+# Subtest: timer uses local monotonic target, fires once and not early
+ok 20 - timer uses local monotonic target, fires once and not early
+  ---
+  duration_ms: 0.782923
+  type: 'test'
+  ...
+# Subtest: cancelled timer never clicks
+ok 21 - cancelled timer never clicks
+  ---
+  duration_ms: 0.700905
+  type: 'test'
+  ...
+# Subtest: wakeup summary reports percentile without inventing timing
+ok 22 - wakeup summary reports percentile without inventing timing
+  ---
+  duration_ms: 0.373824
+  type: 'test'
+  ...
+# Subtest: debugger is required, never optional, in the shipped manifest
+ok 23 - debugger is required, never optional, in the shipped manifest
+  ---
+  duration_ms: 1.932212
+  type: 'test'
+  ...
+# Subtest: randomized inter-key delays stay in the configured 50-110ms range
+ok 24 - randomized inter-key delays stay in the configured 50-110ms range
+  ---
+  duration_ms: 0.376079
+  type: 'test'
+  ...
+# Subtest: digit key mapping includes browser keyboard code
+ok 25 - digit key mapping includes browser keyboard code
+  ---
+  duration_ms: 2.927777
+  type: 'test'
+  ...
+# Subtest: typing target must exactly match confirmed HKU booking
+ok 26 - typing target must exactly match confirmed HKU booking
+  ---
+  duration_ms: 3.678652
+  type: 'test'
+  ...
+# Subtest: full typing sequence commits clearing then commits new text before its receipt
+ok 27 - full typing sequence commits clearing then commits new text before its receipt
+  ---
+  duration_ms: 9.122162
+  type: 'test'
+  ...
+# Subtest: every invocation repeats all fields even when saved values already match
+ok 28 - every invocation repeats all fields even when saved values already match
+  ---
+  duration_ms: 7.927787
+  type: 'test'
+  ...
+# Subtest: cancelling partway detaches keyboard and cannot return a ready receipt
+ok 29 - cancelling partway detaches keyboard and cannot return a ready receipt
+  ---
+  duration_ms: 2.00565
+  type: 'test'
+  ...
+# Subtest: focus/text interruption detaches and fails closed
+ok 30 - focus/text interruption detaches and fails closed
+  ---
+  duration_ms: 1.149728
+  type: 'test'
+  ...
+# Subtest: unrelated URL receives no debugger attachment and no keystrokes
+ok 31 - unrelated URL receives no debugger attachment and no keystrokes
+  ---
+  duration_ms: 1.558292
+  type: 'test'
+  ...
+# Subtest: attachment failure reports a usable error without attempting fields
+ok 32 - attachment failure reports a usable error without attempting fields
+  ---
+  duration_ms: 1.784687
+  type: 'test'
+  ...
+# Subtest: a missing preparation receipt is not silently accepted
+ok 33 - a missing preparation receipt is not silently accepted
+  ---
+  duration_ms: 5.272432
+  type: 'test'
+  ...
+# Subtest: navigation away during typing aborts immediately and detaches keyboard
+ok 34 - navigation away during typing aborts immediately and detaches keyboard
+  ---
+  duration_ms: 0.882014
+  type: 'test'
+  ...
+# Subtest: Tuesday 11-12 releases preceding Wednesday at NOON, not at 11
+ok 35 - Tuesday 11-12 releases preceding Wednesday at NOON, not at 11
+  ---
+  duration_ms: 4.997111
+  type: 'test'
+  ...
+# Subtest: overnight one-hour booking uses the next end date and release date correctly
+ok 36 - overnight one-hour booking uses the next end date and release date correctly
+  ---
+  duration_ms: 9.399773
+  type: 'test'
+  ...
+# Subtest: year and leap-day boundaries use calendar arithmetic without DST
+ok 37 - year and leap-day boundaries use calendar arithmetic without DST
+  ---
+  duration_ms: 0.657406
+  type: 'test'
+  ...
+# Subtest: already-released upcoming occurrence remains visible and uses Prepare now
+ok 38 - already-released upcoming occurrence remains visible and uses Prepare now
+  ---
+  duration_ms: 1.135334
+  type: 'test'
+  ...
+# Subtest: overlapping and duplicate weekly entries are rejected, including week boundary
+ok 39 - overlapping and duplicate weekly entries are rejected, including week boundary
+  ---
+  duration_ms: 1.39063
+  type: 'test'
+  ...
+# Subtest: CAPTCHA remains within 20s of Create; open time stays fixed at 60s
+ok 40 - CAPTCHA remains within 20s of Create; open time stays fixed at 60s
+  ---
+  duration_ms: 1.230246
+  type: 'test'
+  ...
+# Subtest: typing estimate warns instead of shifting the fixed open/CAPTCHA/Create times
+ok 41 - typing estimate warns instead of shifting the fixed open/CAPTCHA/Create times
+  ---
+  duration_ms: 0.895346
+  type: 'test'
+  ...
+# Subtest: typing pauses are never compressed even after the scheduled target
+ok 42 - typing pauses are never compressed even after the scheduled target
+  ---
+  duration_ms: 1.205696
+  type: 'test'
+  ...
+# Subtest: a whole paced sequence remains variable and bounded by worst-case pauses
+ok 43 - a whole paced sequence remains variable and bounded by worst-case pauses
+  ---
+  duration_ms: 1.136668
+  type: 'test'
+  ...
+# Subtest: booked/uncertain/skipped occurrences are not reminder jobs; next week remains
+ok 44 - booked/uncertain/skipped occurrences are not reminder jobs; next week remains
+  ---
+  duration_ms: 2.512978
+  type: 'test'
+  ...
+# Subtest: background creates exact reminder alarms and repairs lost alarms after restart
+ok 45 - background creates exact reminder alarms and repairs lost alarms after restart
+  ---
+  duration_ms: 6.231012
+  type: 'test'
+  ...
+# Subtest: due notification is delivered once and opens only the timetable on click
+ok 46 - due notification is delivered once and opens only the timetable on click
+  ---
+  duration_ms: 20.267246
+  type: 'test'
+  ...
+# Subtest: disabling reminders or deleting a weekly row removes its future alarms
+ok 47 - disabling reminders or deleting a weekly row removes its future alarms
+  ---
+  duration_ms: 1.846996
+  type: 'test'
+  ...
+# Subtest: per-character randomized pause always stays at 50-110 ms, never compressed
+ok 48 - per-character randomized pause always stays at 50-110 ms, never compressed
+  ---
+  duration_ms: 4.070451
+  type: 'test'
+  ...
+# Subtest: 60-second opening lead and typing estimate warning are separate
+ok 49 - 60-second opening lead and typing estimate warning are separate
+  ---
+  duration_ms: 1.148782
+  type: 'test'
+  ...
+# Subtest: longer details change typing warning, not the scheduled opening or Create
+ok 50 - longer details change typing warning, not the scheduled opening or Create
+  ---
+  duration_ms: 0.489828
+  type: 'test'
+  ...
+# Subtest: individual bookings must be exactly HH:00 to next HH:00, including midnight
+ok 51 - individual bookings must be exactly HH:00 to next HH:00, including midnight
+  ---
+  duration_ms: 5.132397
+  type: 'test'
+  ...
+# Subtest: weekly slots accept whole-hour starts only
+ok 52 - weekly slots accept whole-hour starts only
+  ---
+  duration_ms: 0.970165
+  type: 'test'
+  ...
+# Subtest: opening is exactly 60 seconds before the release timestamp regardless of offset
+ok 53 - opening is exactly 60 seconds before the release timestamp regardless of offset
+  ---
+  duration_ms: 1.569596
+  type: 'test'
+  ...
+# Subtest: 50ms rounding is removed: offsets are preserved to a millisecond
+ok 54 - 50ms rounding is removed: offsets are preserved to a millisecond
+  ---
+  duration_ms: 0.356032
+  type: 'test'
+  ...
+# Subtest: changing offset cannot change opening, CAPTCHA or release (even with old saved early setting)
+ok 55 - changing offset cannot change opening, CAPTCHA or release (even with old saved early setting)
+  ---
+  duration_ms: 0.219482
+  type: 'test'
+  ...
+# Subtest: form has no opening lead input; offset input accepts 1ms steps
+ok 56 - form has no opening lead input; offset input accepts 1ms steps
+  ---
+  duration_ms: 1.75124
+  type: 'test'
+  ...
+# Subtest: CAPTCHA remains before release and no more than 20s ahead of Create
+ok 57 - CAPTCHA remains before release and no more than 20s ahead of Create
+  ---
+  duration_ms: 0.852332
+  type: 'test'
+  ...
+# Subtest: automatic occurrence releases at slot END minus six days, HKT
+ok 58 - automatic occurrence releases at slot END minus six days, HKT
+  ---
+  duration_ms: 5.425696
+  type: 'test'
+  ...
+# Subtest: login check is exactly 30 min before release; runner exactly 90 s early
+ok 59 - login check is exactly 30 min before release; runner exactly 90 s early
+  ---
+  duration_ms: 1.858378
+  type: 'test'
+  ...
+# Subtest: already-attempted and unknown weekly occurrences cannot auto-run again
+ok 60 - already-attempted and unknown weekly occurrences cannot auto-run again
+  ---
+  duration_ms: 9.285551
+  type: 'test'
+  ...
+# Subtest: auto-enabled-after-release never books old occurrences
+ok 61 - auto-enabled-after-release never books old occurrences
+  ---
+  duration_ms: 0.362228
+  type: 'test'
+  ...
+# Subtest: start grace permits a modest delay and rejects substantial lateness
+ok 62 - start grace permits a modest delay and rejects substantial lateness
+  ---
+  duration_ms: 0.377884
+  type: 'test'
+  ...
+# Subtest: manual and automatic booking keep the same Create/CAPTCHA schedule
+ok 63 - manual and automatic booking keep the same Create/CAPTCHA schedule
+  ---
+  duration_ms: 0.325051
+  type: 'test'
+  ...
+# Subtest: weekly recurrence uses next dates with no automatic double booking of same weekday
+ok 64 - weekly recurrence uses next dates with no automatic double booking of same weekday
+  ---
+  duration_ms: 0.533342
+  type: 'test'
+  ...
+# Subtest: manual booking opens separate Edge window, is claimed once, and cannot double submit
+ok 65 - manual booking opens separate Edge window, is claimed once, and cannot double submit
+  ---
+  duration_ms: 42.219259
+  type: 'test'
+  ...
+# Subtest: automatic scheduled booking runs without panel confirmation, with login check and result notification
+ok 66 - automatic scheduled booking runs without panel confirmation, with login check and result notification
+  ---
+  duration_ms: 127.445593
+  type: 'test'
+  ...
+# Subtest: automatic mode off removes future booking alarms and never starts a run
+ok 67 - automatic mode off removes future booking alarms and never starts a run
+  ---
+  duration_ms: 60.952043
+  type: 'test'
+  ...
+# Subtest: v2.3.0 persists arm before Create and allows one explicit rejection retry only
+ok 68 - v2.3.0 persists arm before Create and allows one explicit rejection retry only
+  ---
+  duration_ms: 38.965127
+  type: 'test'
+  ...
+# Subtest: initial and retry typing ranges are bounded, with shorter retry pauses
+ok 69 - initial and retry typing ranges are bounded, with shorter retry pauses
+  ---
+  duration_ms: 1.319036
+  type: 'test'
+  ...
+# Subtest: exact booking rejection allows one conditional retry
+ok 70 - exact booking rejection allows one conditional retry
+  ---
+  duration_ms: 14.436947
+  type: 'test'
+  ...
+# Subtest: success, pending, ambiguous, terminal and conflicting responses do not retry
+ok 71 - success, pending, ambiguous, terminal and conflicting responses do not retry
+  ---
+  duration_ms: 0.341347
+  type: 'test'
+  ...
+# Subtest: normal precision targets remain anchored to release
+ok 72 - normal precision targets remain anchored to release
+  ---
+  duration_ms: 0.960573
+  type: 'test'
+  ...
+# Subtest: armed weekly occurrence remains locked and is not a reminder or automatic job
+ok 73 - armed weekly occurrence remains locked and is not a reminder or automatic job
+  ---
+  duration_ms: 2.609053
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 73
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 579.051656

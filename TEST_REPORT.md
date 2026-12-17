@@ -1,38 +1,24 @@
-# Validation report - HKU Piano Companion 1.0.0
+# Validation report — v2.3.1 (10 December 2026)
 
-Validation performed on 7 November 2026. No real HKU reservation was attempted.
+This focused UI repair starts from the shipped v2.3.0 ZIP. The clean-install automatic opt-in test passed on the original version. Source review found that prerequisite failures revert the checkbox and place the explanation in a distant top-page alert; the old asynchronous native confirmation and storage-refresh path also make failures difficult to diagnose. The exact cause on the user's Edge installation was not observed. A concrete status defect was found: the weekly UI failed to recognize an armed occurrence even though the background controller already protected it.
 
-## What passed
+## Executed checks
 
-- JavaScript syntax validation for every shipped JavaScript file using Node.js.
-- Manifest structure, permission review, and existence checks for referenced assets.
-- 18 pure helper tests: Hong Kong time, date/time validation, URL construction/import, input validation, scheduling arithmetic, and conservative response classification.
-- 11 Chromium DOM/application checks with mocked extension/navigation/network interfaces:
+- Syntax validation of shipped JavaScript.
+- 73/73 Node unit/background tests, including a new armed-state regression.
+- 18/18 saved-state UI assertions with mocked storage-change events, including explicit enable authorization, cancellation, ON/OFF, background refresh during authorization, missing details, blocked notifications, missing keyboard permission, scheduler failure, refresh recovery, active armed rows, orphaned rows, deliberate reset, and inline manual-confirm errors.
+- 14/14 existing manual/weekly UI checks, including Save validation, weekly review, switching to manual mode, and protected previously attempted rows.
+- Existing automatic enable/disable, weekly Save and independent manual dispatch browser scenario passed with the new confirmation dialog.
 
-1. rehearsal fills exact fields and sends zero reservation POSTs
-2. one Create, exact visible/raw response, old announcement excluded
-3. duplicate submission message does not send a second Create
-4. HTTP 200 conflict is reported as rejection with exact message
-5. manual CAPTCHA requests notification, blocks Create, resumes after verification
-6. expired session waits for manual login before opening reservation
-7. calendar reads only room/date-matched, non-reserved slot links
-8. expired CAPTCHA detected; scheduled submission not early (10ms after target in fixture)
-9. disabled Create reports explicit error and sends no POST
-10. cancel prevents a later click even after CAPTCHA is solved
-11. no JavaScript page errors observed in tested UI flow
+All UI tests use inert Chromium pages and mocked browser APIs. No HKU submission or login was made. The previous v2.3.0 booking-engine tests are historical results, not new live validation; see TEST_REPORT_v2.3.0_archived.md. The runner, background scheduler, typing, response capture and precision timer implementation are byte-for-byte unchanged from the v2.3.0 ZIP. The shared weekly status helper has a narrow armed-state correction. No new permissions.
 
-The timing observation above is from an inert test fixture. It is not a live timing guarantee or a network-latency benchmark.
+## Reproduce
 
-## Test boundaries
+```sh
+node --test tests/*.cjs
+python tests/test_v231_ui.py
+python tests/test_manual_weekly_ui.py
+python tests/test_v211_ui.py
+```
 
-The development browser is managed and blocks unpacked-extension installation and URL navigation. No policy was bypassed. Browser checks loaded the actual app and content-script source into inert about:blank DOM fixtures, with chrome.* APIs, tab navigation, and network responses simulated. All real test network requests were blocked.
-
-Actual Edge installation, permission grants, notifications, window focus, isolated-world integration, authenticated HKU page structure, current room availability, and a real reservation response remain unverified. These limits apply even though the tested application logic passed.
-
-## Required first local smoke test
-
-Install the extension in Edge, complete Portal login, choose a future room slot, select Prepare now, leave Rehearsal only enabled, and confirm the rehearsal. Verify the live form fields and CAPTCHA reminder. Create must not be clicked. Only after this local check should you authorize a live attempt.
-
-## Reproducibility
-
-The optional tests directory contains helper and DOM fixture tests. See tests/README.md. No production extension file contains the mocked Chrome APIs used by the tests.
+Raw results are in docs/validation/v231-*.txt. To check on Edge, update the existing installed folder and reload the extension. Open Scheduled booking; the checkbox should open a confirmation dialog, or turn off an enabled schedule. Any validation error should be visible in the dialog. If scheduling confirmation is unavailable, use Refresh timetable. Do not confirm an actual booking merely to test the UI. Check HKU before resetting an uncertain or attempted occurrence.

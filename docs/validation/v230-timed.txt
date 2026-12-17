@@ -1,0 +1,7 @@
+PASS success Create attempts: 1 forms: 1
+[2026-12-10 11:16:46.249 HKT] Attempt 1: fresh typing completed at 2026-12-10 11:16:46.248 HKT (3.09s after typing started). Fields and agreement verified; keyboard detached.
+[2026-12-10 11:16:46.249 HKT] Typing waits: planned 2420ms; observed 2451ms; longest wake-up overshoot 2ms.
+[2026-12-10 11:17:03.262 HKT] Attempt 1: Create clicked at 2026-12-10 11:17:03.202 HKT. Local firing error 2.30ms (NOT server receipt).
+Precision telemetry {'attempt': 1, 'targetHKT': '2026-12-10 11:17:03.200 HKT', 'observedClickHKT': '2026-12-10 11:17:03.202 HKT', 'observedClickErrorMs': 2.3, 'callbackWakeupJitterMs': {'count': 17, 'medianMs': 0.2999999999301508, 'p95Ms': 1, 'maxMs': 1}, 'clockFitSpreadMs': 0.099853515625, 'bookingTabWasBackground': False, 'note': 'Local click event only, not the time HKU received the request.'}
+PASS: scheduled runner: typing before CAPTCHA; pre-armed Create fired once close to target.
+PASS: fixture only; no live HKU network.

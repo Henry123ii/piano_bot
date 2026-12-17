@@ -36,3 +36,6 @@ Thumbs.db
 .vscode/
 .idea/
 tests/last-test-report.json
+
+# Generated local test output
+test-output/

@@ -1,29 +1,26 @@
-HKU PIANO COMPANION - START HERE
+HKU PIANO COMPANION v2.3.1 - EDGE SETUP
+========================================
+1. Extract this ZIP to a permanent folder.
+2. In Microsoft Edge open: edge://extensions
+3. Enable Developer mode > Load unpacked > choose this folder (manifest.json).
+4. Pin HKU Piano Companion in the Edge Extensions menu and open it.
+5. Portal login: complete HKU SSO and 2FA.
+6. Reservation: save UID, contact number, Remember and agreement consent.
+7. Test a one-off session with the Test only checkbox deliberately turned ON.
+8. Scheduled booking: save weekly sessions. Automatic weekly booking is OFF
+   by default. Turn it ON and approve its warning only if you want future
+   one-click-free live attempts, subject to manual CAPTCHA if requested.
+9. Use Test notification once. Keep Edge running and your computer awake.
 
-1. Extract the ZIP to a permanent folder.
-2. Open Microsoft Edge and enter: edge://extensions
-3. Enable Developer mode.
-4. Click Load unpacked.
-5. Select the HKU_Piano_Companion folder containing manifest.json.
-6. Click HKU Piano Companion in Edge's Extensions menu.
+HOW TO UPDATE WITHOUT LOSING SAVED SETTINGS:
+Close pending runs, extract new files into the same installed extension
+folder (replace old files), then click Reload in edge://extensions. Do not
+uninstall and reinstall if you need to preserve saved extension data.
 
-FIRST TEST (NOT A BOOKING)
-Portal login -> complete SSO + 2FA -> Reservation -> enter room/date/time/details
--> Run mode: Prepare now -> leave Rehearsal only ON -> Review -> Confirm rehearsal.
-Solve any CAPTCHA manually when reminded. Create is never clicked in rehearsal.
+Automatic mode runs once per dated weekly occurrence. A separate Edge booking
+window is launched and left open. Closing the main companion is OK, but closing
+the dedicated booking window interrupts its run. One retry is possible only after a definite retryable HKU rejection. Unknown outcomes are never retried.
 
-REAL BOOKING
-Set Scheduled release and its release date/time in Hong Kong time.
-Set early-open seconds and the Create offset. Uncheck Rehearsal only.
-Review the exact selection, then confirm.
-Keep Edge and the companion open and your computer awake.
-
-No Python setup or save_session.py is needed: your normal Edge login is used.
-A Create click is not a booking confirmation. Read the exact HKU response.
-Check My Reservations before retrying an unknown outcome.
-
-IMPORTANT
-Live authenticated HKU compatibility and actual Edge installation have not been
-verified in the development environment. Run rehearsal first. Live availability
-uses HKU's native calendar; unreadable slot links are never labelled unavailable.
-See README.md and TEST_REPORT.md for functionality, limits, and test scope.
+All times are Hong Kong time. Release is calculated as the session END minus
+six days, following the project owner's supplied rule; verify HKU's live rules.
+Not affiliated with HKU. Experimental; no guaranteed booking or exact timing.

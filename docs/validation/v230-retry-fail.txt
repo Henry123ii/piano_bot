@@ -1,0 +1,8 @@
+PASS retry-fail Create attempts: 2 forms: 2
+[2026-12-10 11:16:46.043 HKT] Attempt 1: fresh typing completed at 2026-12-10 11:16:46.043 HKT (2.81s after typing started). Fields and agreement verified; keyboard detached.
+[2026-12-10 11:16:46.044 HKT] Typing waits: planned 2211ms; observed 2242ms; longest wake-up overshoot 4ms.
+[2026-12-10 11:16:46.096 HKT] Attempt 1: Create clicked at 2026-12-10 11:16:46.059 HKT. Local firing error 15.50ms (NOT server receipt).
+[2026-12-10 11:16:49.388 HKT] Attempt 2: fresh typing completed at 2026-12-10 11:16:49.388 HKT (2.05s after typing started). Fields and agreement verified; keyboard detached.
+[2026-12-10 11:16:49.389 HKT] Typing waits: planned 1500ms; observed 1541ms; longest wake-up overshoot 7ms.
+[2026-12-10 11:16:49.509 HKT] Attempt 2: Create clicked at 2026-12-10 11:16:49.450 HKT. Local firing error 0.70ms (NOT server receipt).
+PASS: fixture only; no live HKU network.

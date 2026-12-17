@@ -1,0 +1,15 @@
+PASS manual Review button enabled on independent Reservation screen
+PASS missing manual personal details explained beside Review
+PASS valid one-off session opens review modal
+PASS invalid manual times show meaningful inline error instead of silent disabled click
+PASS explicit validation blocks >100 people without native validation
+PASS weekly Save invalid start error is visible beside button
+PASS valid weekly record creates dated run timetable rows
+PASS weekly run button enters same Review modal
+PASS weekly selection is associated with dated occurrence before manual switch
+PASS manual Reservation clears previous weekly selection and restrictions
+PASS manual review works after visiting scheduled booking without stale weekly lock
+PASS previously attempted weekly run remains intentionally locked
+PASS Reset after checking HKU remains available for locked weekly run
+PASS no page JavaScript errors during manual and weekly review
+TOTAL 14 checks passed; no network requests or HKU reservations

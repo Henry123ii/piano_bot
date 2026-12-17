@@ -1,0 +1,604 @@
+HKU PIANO COMPANION
+Development history and AI-assisted product development case study
+November-December 2026 | Latest personal release: v2.3.1 (10 December 2026)
+
+Prepared from the original development conversations, released extension packages,
+changelogs and validation reports. Written as a portfolio-ready account from the
+product creator's perspective. The software is an unofficial student project.
+
+==============================================================================
+1. PROJECT OVERVIEW
+==============================================================================
+
+Problem
+-------
+As an HKU student who regularly uses university music rooms, I found that booking
+a practice session involved more effort than the task itself should require.
+I had to remember when a slot became available, log in, select the correct room
+and time, enter the same details repeatedly, and check whether the reservation
+had actually succeeded. Booking a regular weekly routine meant repeating this
+process for every session.
+
+The initial goal was to simplify my own reservation process. Over time, I turned
+a small Python automation script into a Microsoft Edge extension with an
+interactive reservation interface, recurring weekly plans, login checks,
+notifications, timing controls, a rehearsal mode and booking-result reporting.
+
+My role and the role of AI
+-------------------------
+I identified the problem, supplied the original Python implementation, specified
+requirements, tested the product in my real environment, examined logs, challenged
+unsuitable solutions and decided which features should be developed or retained.
+I used AI as an implementation and debugging partner: to translate requirements
+into code, investigate plausible root causes, construct test fixtures, revise
+interfaces, and package successive releases.
+
+This was not simply a one-prompt code-generation exercise. The most valuable
+part of the process was repeatedly comparing the software's behavior with the
+actual problem I wanted it to solve. In several cases, an implementation was
+technically functional but did not satisfy the practical requirement. I had to
+correct the specification, challenge the proposed approach and evaluate the
+result again.
+
+Product principles
+------------------
+* Convenience: save routine preferences and avoid repeated date calculations.
+* Reliability: complete and validate the form before submitting it.
+* Transparency: explain failures, show progress and preserve the portal's response.
+* Efficiency: remove avoidable browser communication and waiting overhead.
+* User control: retain manual booking, cancellation, testing and explicit opt-in
+  for unattended weekly reservations.
+* Responsible operation: use the student's own authenticated session, respect
+  applicable booking rules, require manual completion of interactive CAPTCHA
+  challenges, and avoid repeated or ambiguous reservation submissions.
+
+==============================================================================
+2. VERSION-BY-VERSION DEVELOPMENT HISTORY
+==============================================================================
+
+STAGE 0 - PYTHON PROTOTYPE AND EARLY TIMING PATCHES
+-------------------------------------------------
+Problem / observation:
+The original prototype consisted of two Playwright scripts: save_session.py
+for authenticated browser state, and snatch_booking.py for preparing the form
+and submitting a reservation. It required manual editing of room IDs, dates,
+contact details and timing variables. Initially, form preparation began too
+late, which meant the desired submission time could not be met.
+
+Changes:
+The early iterations introduced advance opening of the reservation form,
+a configurable submission offset, visible progress and basic outcome checking.
+One version stopped when verification or preparation missed a deadline; I found
+that the resulting behavior did not meet my needs. I asked for a simpler,
+more focused change rather than a complete rewrite of a script that already
+performed the basic task.
+
+Product lesson:
+Move from a script that is convenient for its developer to a tool that is
+convenient for its user. Preserve a working core when a small change is enough.
+A completed click is not the same as an accepted reservation.
+
+V1.0.0 - FIRST EDGE EXTENSION (7 NOVEMBER 2026)
+-----------------------------------------------
+Problem / observation:
+The Python workflow was not easy to distribute or operate. Saving authentication
+separately and changing configuration in source code created unnecessary setup.
+
+Changes:
+Built an Edge extension with Portal login and Reservation as the main actions.
+It uses the existing Edge session rather than exporting login cookies. Added
+room/date/time selection, a pre-booking session check, progress logs, a review
+step, rehearsal mode and CAPTCHA assistance requiring manual completion of
+interactive challenges. The extension could read recognized availability links
+or import the selected slot from the actual HKU booking form.
+
+UX / reliability:
+Users no longer needed Python, Playwright or a separate authentication script.
+Availability that could not be verified was not falsely labeled as available.
+A single submission safeguard prevented repeated Create requests. Installation
+instructions, screenshots and a GitHub-ready package were also prepared.
+
+Evidence: archived report records 18 helper checks and 11 simulated browser
+checks. Authenticated live-page behavior was not verified by those tests.
+
+V1.1.0 - PREFILLED INPUT BUG AND FIRST-USE EXPERIENCE (11 NOVEMBER)
+-------------------------------------------------------------------
+Problem / observation:
+I discovered that the portal could display the correct UID and contact number
+while still rejecting the form. Values already present on opening were not
+necessarily registered as fresh user edits. I also wanted instructions that a
+first-time user could understand, and fewer repetitive settings changes.
+
+Changes:
+Replaced direct value assignment with fresh browser keyboard entry. The old
+value is cleared and committed, the correct value is entered, and the resulting
+field is committed and verified. Every attempt requires its own completed
+input record before submission. Added an Instruction page, visible confirmation
+of live bookings and clearer guidance for manual CAPTCHA challenges. Changed
+Test only to off by default, while keeping a separate confirmation step.
+
+Engineering / UX:
+The important distinction was between what a field visibly contains and what
+the website recognizes as a valid input event. Native keyboard integration
+required an additional debugger permission, limited in the implementation to
+the booking tab and detached after input. The interface explains the permission
+and preserves rehearsal as an explicit no-submission option.
+
+Evidence: 29 unit checks and 18 simulated browser-flow checks. A fixture
+reproduced the already-correct prefill problem and required edit/commit events.
+
+V1.1.1 - TIMING DEADLINE PATCH: A WRONG TURN (11 NOVEMBER)
+---------------------------------------------------------
+Problem / observation:
+Typing finished before CAPTCHA in the workflow, but did not always finish
+comfortably before the intended CAPTCHA time. I asked for a better preparation
+budget so that the configured timing would be useful.
+
+Changes:
+The AI initially enforced hard deadlines and cancelled an attempt when the
+preparation or CAPTCHA target was missed. It also used an inappropriate timing
+interval as a bound on preparation. Although the patch passed its six focused
+timing checks, it did not solve the actual product problem.
+
+My correction:
+I wanted the work to finish earlier, not for the booking to be abandoned if
+it ran late. I explicitly asked the AI to restate my requirements and its
+proposed solution before making another change.
+
+Product lesson:
+Passing tests does not establish that the right requirement was implemented.
+A deadline can be met by stopping work, but that is not the same as completing
+work. In a time-sensitive product, a late but valid attempt can be more useful
+than an avoidable cancellation. The next version corrected this behavior.
+
+V1.2.0 - ADAPTIVE PREPARATION AND WEEKLY PLANNER (13 NOVEMBER)
+-------------------------------------------------------------
+Problem / observation:
+Besides the timing issue, manually calculating recurring release dates was
+frustrating. Users also had to repeatedly acknowledge the same room agreement.
+
+Changes:
+Removed the new deadline-abort behavior and introduced adaptive preparation.
+The extension attempts to complete all input before CAPTCHA, and reports late
+preparation rather than cancelling solely because a timing target passed.
+Saved explicit agreement consent, with the ability to revoke it. Added a
+Scheduled booking page with recurring one-hour sessions, a rolling 14-day
+run timetable, and a reminder 30 minutes before release. The timetable
+calculates release times using the six-day rule I supplied, including sessions
+that cross midnight. Conflicting settings and overlapping weekly entries are
+validated rather than silently accepted.
+
+UX / design:
+The user can define a weekly routine once, then select a dated occurrence
+instead of doing the calculation manually. At this stage each occurrence still
+requires confirmation. Background reminders and persistent outcome history
+make it less likely that users forget or accidentally repeat an attempt.
+
+Evidence: 42 unit/helper checks and 13 simulated browser-flow checks, including
+calendar calculations, saved consent, reminders, late preparation and rehearsal.
+
+V1.2.1 - BOUNDED INPUT AND ONE-HOUR VALIDATION (14 NOVEMBER)
+------------------------------------------------------------
+Problem / observation:
+During testing, information entry was still finishing too late. The user-facing
+booking form also allowed session lengths and start times that the actual HKU
+system would not accept.
+
+Changes:
+Introduced bounded per-character pauses and a conservative estimate of the
+preparation work, including browser and loading overhead. Added more explicit
+timestamps for the end of input, CAPTCHA and Create. Enforced exactly one hour
+starting on a whole-hour boundary in both manual and weekly bookings.
+
+Efficiency / UX:
+The scheduling estimate accounts for the maximum configured input delay,
+not just an average. Restricting the input options prevents avoidable invalid
+requests before they reach the portal. The one-hour restriction is based on
+my observed requirements of the booking system.
+
+Evidence: 47 unit checks and two focused browser checks. In the mock fixture,
+input completed 4.70 seconds before the scheduled CAPTCHA time. This showed
+correct ordering in a controlled test, not a guarantee of live timing.
+
+V1.2.2 - SIMPLER TIMING CONTROLS (14 NOVEMBER)
+---------------------------------------------
+Problem / observation:
+Changing the Create offset appeared to misalign the rest of the schedule.
+The separate Open form early setting made the interface unnecessarily complex.
+
+Changes:
+Removed the editable opening-time setting, adopting a fixed one-minute
+preparation lead. Opening, CAPTCHA and submission targets are all derived
+independently from one release timestamp. The Create offset remains adjustable
+with millisecond-level input resolution, without shifting the other targets.
+
+UX / engineering:
+Rather than asking the user to manage multiple interacting parameters, fix
+one sensible default and make the remaining setting independent. This reduces
+configuration errors and makes timing easier to understand and test. Millisecond
+input resolution is not the same as millisecond accuracy.
+
+Evidence: 52 JavaScript checks and one focused interface check. Changing the
+Create offset moved only its computed target; the opening and CAPTCHA targets
+remained unchanged.
+
+V1.2.3 - SIX-DAY DEFAULT DATE CORRECTION (14 NOVEMBER)
+-----------------------------------------------------
+Problem / observation:
+I noticed the default target date was a day later than the slot the portal
+allowed me to book. For example, a November 20 session is released on November
+14 under the rule I supplied.
+
+Changes:
+Corrected the default booking date from seven days ahead to six. The release
+calculation itself was already based on the session end time minus six days,
+so it did not need to be changed. Kept the weekly planner and other timing
+mechanics intact.
+
+Development efficiency:
+This was a genuinely small patch: comparison of the v1.2.2 and v1.2.3 archives
+shows one runtime date-expression change and two version-label updates.
+I specifically requested that a full regression suite not be rerun. The
+v1.2.2 validation report was carried forward, not a new v1.2.3 test run.
+
+V1.2.4 - MANUAL BOOKING AND VALIDATION REPAIR (18 NOVEMBER)
+----------------------------------------------------------
+Problem / observation:
+I reported that the Review reservation button sometimes seemed inactive when
+trying a manual booking. I also asked whether other weekly controls had the
+same problem.
+
+Changes:
+Replaced silent browser form-validation failures with explicit, visible error
+messages next to the action. Cleared stale weekly occurrence references when
+opening standalone manual booking. Applied transparent validation to weekly
+Save and Review actions, and added explanations and Reset controls for
+previously attempted weekly occurrences.
+
+UX / reliability:
+A disabled or apparently broken button should explain what needs fixing.
+Manual booking must remain usable independently of the weekly workflow.
+Duplicate-attempt safeguards should not accidentally disable valid actions.
+This patch fixed the interaction layer without changing the timing engine.
+
+Evidence: 14 local interface checks and 52 existing unit checks passed.
+
+V1.2.5 - REAL-WORLD LATENCY DIAGNOSIS (18 NOVEMBER)
+---------------------------------------------------
+Problem / observation:
+I supplied a real booking log rather than simply saying that the application
+felt slow. The log showed that the configured CAPTCHA timing was being missed
+because preparation consumed almost the entire available window.
+
+Observed user log (18 November, HKT):
+  Form opened:                   13:23:00.013
+  Input started:                 13:23:12.759
+  Input completed:               13:23:56.719
+  Scheduled CAPTCHA request:     13:23:50.000
+  Actual CAPTCHA request:        13:23:56.728
+  Scheduled Create:              13:24:00.200
+  Page helper dispatched Create: 13:24:00.691
+
+Interpretation:
+Input preparation alone took 43.960 seconds, and the CAPTCHA request missed
+its intended target by 6.728 seconds. The page helper dispatched Create 491 ms
+after the requested target. These are measured local timestamps from my log,
+not evidence of when the server received the request or of booking success.
+
+Changes:
+The investigation identified excessive repeated browser calls and intermediate
+field checks as likely sources of overhead. The input loop was simplified while
+retaining final-field validation and navigation safeguards. Input pauses were
+shortened, CAPTCHA was scheduled independently, and avoidable countdown waits
+were reduced.
+
+Engineering lesson:
+Changing one delay variable is not enough when a workflow has substantial
+communication overhead. A timestamped trace is much more useful than a vague
+report that the product is slow. Optimize the actual bottleneck, not merely the
+most obvious configuration setting.
+
+Evidence: 22 focused unit checks and two simulated browser checks. Local mock
+CAPTCHA/Create request lateness was approximately 4 ms and 3 ms respectively.
+These test numbers must not be compared directly with the real HKU log as a
+proven performance gain, because the environments were different.
+
+V2.1.1 - INDEPENDENT WINDOWS AND OPTIONAL AUTOMATIC WEEKLY BOOKING
+----------------------------------------------------------------
+Problem / observation:
+Using a reservation tab inside my normal Edge window could interrupt browsing.
+The weekly planner reduced calculations but still required manual attendance
+and confirmation at every release.
+
+Changes:
+Introduced a dedicated booking window for both manual and automatic attempts.
+Added an opt-in Automatic weekly booking mode, a login check 30 minutes before
+release, a warning when login or manual verification is required, and a final
+result notification. The background scheduler creates a booking runner shortly
+before release, with persistent per-occurrence history and a run lock to avoid
+duplicate execution after interruptions or restarts.
+
+Product / UX:
+This was the transition from a convenient booking form to a recurring personal
+workflow. Routine actions became automatic, while login recovery and interactive
+CAPTCHA remained human-assisted. Closing the main companion is no longer the
+same as closing a dedicated active booking runner. Automatic mode is off by
+default and requires explicit authorization. Users can still book manually.
+
+Reliability:
+Distinguish successful, rejected, pending, uncertain and interrupted outcomes.
+Do not assume an uncertain request can be safely repeated. Edge and the laptop
+must still be running and awake; a separate browser window does not provide
+an independent always-on computer.
+
+Evidence: 63 helper/background checks and simulated interface, dedicated-runner
+and scheduled-submission checks passed. Real OS notifications and browser
+restart recovery were not independently validated on my machine by those tests.
+
+V2.2.0 - PRECISION EDITION (PERSONAL RELEASE)
+--------------------------------------------
+Problem / observation:
+I wanted the configured submission time to represent the local Create click
+rather than the start of a sequence of extension communications. A review
+of v2.1.1 identified an unnecessary background-controller acknowledgement in
+the time-critical path.
+
+Changes:
+Moved submission authorization and preparation ahead of the deadline, added
+a page-local timing mechanism, and introduced a monotonic clock and measured
+local timing report. The extension records requested and observed click times.
+It briefly foregrounds its dedicated booking window near the final action,
+which is a trade-off against uninterrupted browsing.
+
+Engineering / reliability:
+Separate preparation from execution. Measure the actual event instead of
+assuming that a timer callback happened at the requested instant. Keep a
+one-attempt authorization and allow cancellation of an armed action. A local
+click timestamp is not proof of server arrival or acceptance.
+
+Evidence: 67 unit/background checks, simulated manual/weekly interface checks,
+and a cancellation test. Two scheduled mock runs at a 0.200-second offset
+observed local errors of approximately +1.3 ms and +0.9 ms. These are individual
+fixture observations, not a live latency distribution or a guarantee.
+
+V2.1.2 AND V2.1.3 - SEPARATE FRIEND EVALUATION EDITIONS
+------------------------------------------------------
+Branch note: these releases derive from v2.1.1, not from the v2.2.0 Precision
+Edition. They were developed as separate evaluation builds while I continued
+using the personal version.
+
+V2.1.2 - Evaluation configuration and distribution:
+I wanted a friend to try the product without exposing all the advanced controls
+of my personal version. The evaluation edition retained manual reservations,
+weekly automation and separate windows, but used fixed internal timing and did
+not include the precision subsystem. Old saved timing preferences cannot
+override the presets through the application. The interface and help text were
+updated accordingly. I chose a passive build provenance marker instead of an
+expiration timer or a licensing server.
+
+V2.1.3 - Simpler presentation:
+I decided that showing non-editable technical timings added no value for an
+evaluation user. Removed the timing details from the interface, review,
+instructions and progress text while keeping the fixed configuration and
+booking engine. The update retained the existing provenance marker.
+
+Product / distribution lesson:
+Different users may need different levels of control. Removing advanced options
+can make a product easier to test and operate. A private distribution channel
+and a passive provenance marker discourage casual redistribution, but neither
+provides strong copy protection for a locally distributed JavaScript extension.
+The evaluation editions have no expiry, activation server or activity tracking.
+GitHub instructions were prepared, and I created/used a private repository to
+share the project with a friend rather than publish all versions publicly.
+
+Evidence: edition-specific syntax and fixed-configuration checks, and a mock
+interface flow for v2.1.2. The v2.1.3 report records a presentation-only patch
+and retains the earlier report as historical evidence. No live trial by the
+friend is established in the development record.
+
+V2.3.0 - RELIABILITY UPDATE (10 DECEMBER 2026)
+---------------------------------------------
+Problem / observation:
+After using the personal v2.2.0 edition for several weeks, I reported that it
+had previously worked well, but automatic scheduled bookings had recently
+started encountering intermittent invalid-input errors. I suspected my own
+keyboard and mouse use might interfere with the dedicated booking tab. I also
+found the result feedback too vague, and wanted a limited recovery mechanism
+rather than immediately giving up after a recoverable rejection.
+
+Changes:
+Added temporary pointer-interaction protection scoped to the dedicated booking
+tab, verified field focus and values, and introduced one recovery re-entry
+before verification when a field is disrupted. Removed focus from input fields
+after preparation. Input timing was tightened and a local timer worker was
+introduced to reduce reliance on a hidden controller tab's timers. The form
+still opens at the existing scheduled time.
+
+The response collector was extended to preserve fresh visible portal messages,
+dialogs and observed response content, including both attempt results where
+applicable. The main companion retains the outcome as well as the runner.
+
+Added a single automatic reattempt on a definite, retryable rejection, using
+the exact same requested session and a fresh form. A second failure ends the
+run. Ambiguous results, conflicts, quota/policy restrictions or an uncertain
+first submission do not authorize a retry. Interactive CAPTCHA and native
+confirmation prompts still require the user when applicable.
+
+Engineering / UX:
+The user should be able to continue ordinary browsing, while the dedicated
+booking workflow verifies its own state. The physical keyboard and programmatic
+keyboard events cannot always be distinguished, so this is not a complete
+keyboard lock. The recovery strategy is to detect and correct invalid state,
+not to claim that interference is impossible. Result capture makes it easier
+to understand why a reservation failed and decide what to do next.
+
+Evidence: 72/72 unit and background checks and 8/8 focused simulated browser
+scenarios, covering interrupted input, one successful retry, two rejections,
+ambiguous results, observed network responses, scheduled timing, manual/weekly
+controls and cancellation. Mock preparation took approximately 2.6-3.1 seconds
+on the first attempt and 1.9-2.1 seconds on retry. One scheduled fixture observed
++2.3 ms local click error. No new browser permissions were added.
+
+Current status: the build is packaged, but my live use of v2.3.0 has not yet
+been established. The tests cannot prove that HKU's current live response
+markup, authentication, notifications or form validation will behave identically.
+
+V2.3.1 - MAKING AUTOMATIC BOOKING EASIER TO TURN ON (10 DECEMBER 2026)
+---------------------------------------------------------------------
+
+I clicked the weekly auto-run switch and it looked as if nothing happened.
+The clean-install test passed, so I asked for a wider check of the controls.
+One way the interface could fail was easy to miss. If a required detail was
+missing, the switch flipped back and the warning appeared at the top of the
+page. I could be looking straight at the switch and never see the reason.
+We could not reproduce the exact failure on my Edge installation.
+
+The new version keeps the confirmation inside the page and explains missing
+details next to the switch. It also distinguishes saving a preference from
+successfully scheduling a job. If scheduling fails, refreshing the timetable
+tries to sync it again. A related fix protects a booking that is already
+waiting to submit from being reset. Manual review errors appear in context.
+
+The release report records 73 passing Node tests, 18 saved-state interface
+checks and 14 manual and weekly checks. The browser tests used simulated
+pages. The booking engine and timing code stayed the same.
+
+The lesson I took away was to test what someone sees after a click, including
+what happens with old settings, missing details or a failed background task.
+
+==============================================================================
+3. WHAT THIS PROJECT DEMONSTRATES ABOUT WORKING WITH AI
+==============================================================================
+
+A. Identifying a real problem rather than generating a generic product
+   The original problem arose from my own repeated activity. I could observe
+   the actual friction, know whether a proposed solution was useful, and
+   prioritize changes based on experience instead of hypothetical features.
+
+B. Translating intent into explicit acceptance criteria
+   Examples include completing form input before verification, preserving
+   manual booking when a weekly plan exists, enforcing whole-hour sessions,
+   and retaining a visible portal response. These requirements made changes
+   testable. When the AI misunderstood a timing constraint, I asked it to
+   explain the planned solution before allowing implementation.
+
+C. Debugging through evidence
+   The most productive troubleshooting conversation used actual timestamps.
+   Rather than guessing at a delay, we separated page opening, input,
+   verification and submission into measurable stages. Later reports included
+   timing and result diagnostics to make subsequent issues easier to identify.
+
+D. Managing product scope and computational cost
+   I often asked for a focused patch instead of rebuilding unrelated features.
+   For a small date correction, I did not require a full regression suite.
+   For a major automation or submission redesign, broader mock tests were
+   appropriate. This balances development speed, computational effort and
+   the risk of breaking established functionality. Retaining versioned ZIP
+   packages made it possible to compare changes and keep an earlier release.
+
+E. Designing for real users
+   The project evolved from editing Python variables to an understandable
+   browser interface. Saved preferences, instructions, validation messages,
+   recurring schedules, notifications and separate windows are not incidental
+   extras; they address the repeated work and interruptions that motivated
+   the project. The evaluation branch also reflects the idea that users do
+   not necessarily benefit from seeing every technical configuration.
+
+F. Being critical of AI-generated solutions
+   The v1.1.1 deadline patch is an important example: a solution can pass all
+   its own tests and still be wrong for the intended workflow. My responsibility
+   was to recognize the mismatch and change the direction. AI accelerated the
+   implementation, but it did not replace judgment, requirements definition,
+   real-world observation or responsibility for the product's behavior.
+
+G. Balancing automation and safety
+   The software should not equate a click with a confirmed reservation or
+   issue another request just because the first response is unclear. Explicit
+   consent, manual verification, cancellation, duplicate prevention, limited
+   recovery and status reporting are part of a usable automation product.
+
+==============================================================================
+4. EVIDENCE, LIMITATIONS AND NEXT STEPS
+==============================================================================
+
+What has been established
+-------------------------
+* A progression from two Python scripts to a packaged Edge extension with
+  manual and recurring booking workflows.
+* A versioned history of concrete requirements, code changes, test cases and
+  documented limitations.
+* A real user log that exposed preparation and submission delays in v1.2.x.
+* My qualitative report of using v2.2.0 for several weeks, followed by new
+  intermittent problems that motivated v2.3.0.
+* Reported simulated validation of v2.3.0: 72 unit/background
+  checks and eight browser scenarios, with separate tests for error recovery.
+
+What has not been established
+-----------------------------
+* A verified live booking success rate or a controlled before/after latency
+  benchmark across versions.
+* Guaranteed millisecond timing on a real Edge/Windows system or at HKU's
+  servers, or guaranteed access to any particular music-room slot.
+* Independent live-site validation of the latest release and all its features.
+* Formal institutional approval or a general right to redistribute or automate
+  the service. The development discussion records my report of contacting HKU,
+  not the original correspondence or an independently verified policy. Users
+  should operate within the applicable rules and normal booking frequency.
+
+Next steps for a stronger portfolio case study
+---------------------------------------------
+1. Collect anonymized examples of actual booking outcomes, including failure
+   cases, preparation times, and the portal's responses during normal use.
+2. Measure real reliability before and after the v2.3.0 update, recording the
+   number of attempts, confirmed successes, failures and uncertain outcomes.
+3. Obtain feedback from the evaluation user on installation, clarity and
+   convenience. Do not present anticipated feedback as actual user research.
+4. Maintain regression tests and a small changelog with each future release;
+   preserve manual confirmation and rehearsal options.
+5. Keep any shared demonstration free of credentials, session data, personal
+   booking records and private provenance-verification material.
+
+==============================================================================
+5. CONCISE PORTFOLIO SUMMARY
+==============================================================================
+
+I developed HKU Piano Companion, a browser extension that transforms a repetitive
+university music-room booking task into a guided and optionally recurring
+workflow. Starting from my Python prototype, I collaborated with AI to develop
+an interface, persistent user preferences, weekly scheduling, notifications,
+validation, dedicated booking windows and measurable timing diagnostics. I
+used actual test runs and timestamped logs to identify bugs, refine the product
+requirements, and prioritize performance and reliability improvements. I also
+challenged AI-generated implementations that met a technical specification
+but failed to meet the practical objective. The v2.3.0 release includes input-recovery and controlled retry handling, with 72 reported
+unit/background tests and eight simulated browser scenarios passing. Version 2.3.1 improved feedback on the weekly controls.
+The project
+demonstrates how AI-assisted development can turn a personally experienced
+problem into an iteratively improved product, while retaining human judgment,
+user-centered design and a clear distinction between test results and live
+performance.
+
+==============================================================================
+SOURCE AND VALIDATION NOTES
+==============================================================================
+
+Primary material: the development conversation (November-December 2026),
+including my original scripts, feature requests, bug reports, 18 November
+booking log and December report of real-world use.
+
+Release archives consulted: HKU_Piano_Companion.zip (v1.0.0), the GitHub-ready
+v1.0.0 archive, v1.1.0, v1.1.1, v1.2.0 through v1.2.5, v2.1.1, v2.1.2 and
+v2.1.3 Evaluation, v2.2.0 Precision, v2.3.0 and v2.3.1. The CHANGELOG.md,
+TEST_REPORT.md and available TIMING_UPDATE.md files provide the version-specific
+implementation and testing records. The v1.2.2/v1.2.3 archive comparison was
+also inspected directly for the date patch.
+
+Test counts above refer to the archived validation reports; they are not new
+tests conducted while preparing this document. Some archives carry forward
+older documentation. Historical test results have not been counted as newly
+executed checks. The simulated tests generally used Chromium fixtures with
+mocked browser-extension and network APIs, rather than live HKU reservations.
+
+This case study describes my contribution to requirements, evaluation and
+product decisions alongside the AI-assisted implementation. It does not claim
+that I independently authored every line of the released code.

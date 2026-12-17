@@ -1,0 +1,5 @@
+PASS interference Create attempts: 1 forms: 1
+[2026-12-10 11:16:46.684 HKT] Attempt 1: fresh typing completed at 2026-12-10 11:16:46.684 HKT (3.37s after typing started). Fields and agreement verified; keyboard detached.
+[2026-12-10 11:16:46.685 HKT] Typing waits: planned 2545ms; observed 2585ms; longest wake-up overshoot 5ms.
+[2026-12-10 11:16:46.713 HKT] Attempt 1: Create clicked at 2026-12-10 11:16:46.700 HKT. Local firing error 15.50ms (NOT server receipt).
+PASS: fixture only; no live HKU network.

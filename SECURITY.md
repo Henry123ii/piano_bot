@@ -1,19 +1,55 @@
-# Security and responsible disclosure
+# Security and privacy - 1.2.0
 
-This project is an experimental, locally running browser extension. It has not received an independent security audit.
+This is an unofficial personal reservation companion. Use only with authorization
+and according to institutional booking rules. It makes one confirmed initial Create attempt, and at most one fresh-form retry after a definite retryable HKU rejection. There is no automatic retry on ambiguity, bulk request, or server refresh loop.
 
-## Protect personal information
+## Local data
 
-Do not post session cookies, HKU login credentials, verification tokens, booking confirmations, your student UID or phone number to GitHub issues or commits. Redact identifying information from screenshots and logs. **Do not attach a live `auth.json` or Edge profile.**
+UID and phone are optional local remembered preferences. Agreement consent is
+stored separately when explicitly checked and can be revoked by unticking.
+Weekly rows, reminder delivery markers and dated attempt history are stored in
+`chrome.storage.local`. Logs/results can contain personal information returned
+by HKU; export them only after reviewing/redacting them. Clear saved details &
+log removes preferences, consent and logs; weekly records remain until deleted.
+Removing/reinstalling or clearing extension data may erase all local settings.
 
-The source repository contains no user-specific authentication file. The extension stores booking details locally only when the Remember option is used and can clear them from the interface.
+No project-owned backend, analytics, cookie export or external CAPTCHA-solving
+service is present. Passwords and 2FA are entered only into HKU's own pages.
+Never commit auth.json, browser profiles, cookies, real UIDs/phones or private logs.
 
-If you inadvertently publish a real login token or other credential, revoke/rotate it promptly and consult GitHub's sensitive-data-removal guidance; deleting only the latest file does not necessarily remove it from commit history.
+## Permissions
 
-## Vulnerability reports
+- `tabs`, `scripting`: open/probe the selected HKU pages, fill/verify forms and
+  observe the booking response.
+- `storage`: local preferences, consent, schedules, logs and attempt state.
+- `notifications`: manual CAPTCHA warnings and weekly reminders.
+- `debugger`: powerful required permission for browser-level keyboard events.
+  This implementation validates the exact confirmed HKU reservation URL before
+  input, sends Input.dispatchKeyEvent only, and detaches afterwards. No arbitrary
+  debugging command endpoint is exposed to web pages.
+- `alarms` (new in 1.2.0): reconstructible weekly reminders and periodic local
+  schedule maintenance. It does not authorize or perform bookings.
 
-Until a private vulnerability-reporting channel is configured, please avoid publishing exploitable details or credentials in public issues. The repository maintainer can configure GitHub's private vulnerability reporting in repository security settings.
+Host permissions are limited to HKUFBS and declared reCAPTCHA frame paths.
+Background planner commands reject senders outside the extension's own pages.
+Reminder notifications contain the room and practice time, not UID or phone.
 
-## Responsible use
+## Booking safeguards
 
-Only use the extension for your own permitted booking activity, and follow current HKU room policies. It makes one Create attempt and does not perform bulk polling or automated reCAPTCHA challenge solving. Do not attempt to bypass the booking system's login, CAPTCHA, or access restrictions.
+Each attempt has a unique typing receipt. Visible prefilled values are insufficient.
+Create waits for fully typed, committed values and CAPTCHA verification where
+present. Target changes, lost typing focus and unexpected field changes produce
+an explicit error rather than an unsafe submission. Uncertain submission results
+are not retried. Weekly attempts are recorded before submission; duplicate starts
+are blocked until the user explicitly resets an occurrence after checking HKU.
+
+Saved agreement consent is permission to check the agreement during confirmed
+attempts, not permission to book unattended. Every dated booking still requires
+review and confirmation. Timetable rows and reminders alone never start one.
+
+Browser freezes, session expiry, site changes and unavailable slots remain
+possible. No timing or CAPTCHA-avoidance guarantee is made.
+
+## Automatic weekly bookings
+
+When the Automatic weekly booking switch is enabled, the user has explicitly authorized one initial live attempt plus at most one conditional retry for each eligible future occurrence. Details remain in Edge storage; the background scheduler does not transmit them except through the normal HKUFBS form. Disabling automatic mode stops future starts but does not cancel an active run. Login and CAPTCHA remain in HKU-owned pages and may need manual action. A second Create is authorized only by a clear retryable refusal of the acknowledged first click. Uncertain responses, duplicate/conflict warnings and restrictions never trigger another request.

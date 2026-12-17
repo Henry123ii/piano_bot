@@ -1,0 +1,1 @@
+PASS: automatic mode defaults OFF; opt-in/out and weekly Save work; manual review starts independent window exactly once.
